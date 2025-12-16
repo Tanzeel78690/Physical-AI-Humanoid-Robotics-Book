@@ -1,0 +1,104 @@
+# ROS 2 Python Agent Bridge API Contract
+
+## Overview
+This contract defines the interface between Python AI agents and ROS 2 systems for humanoid robot control. The bridge enables AI agents to send commands to robot controllers and receive sensor data.
+
+## Node: python_agent_bridge
+
+### Publishers
+
+#### `/cmd_vel` (geometry_msgs/Twist)
+- **Purpose**: Send velocity commands to robot base controller
+- **Message Type**: geometry_msgs/Twist
+- **QoS**: Default reliability and durability
+- **Frequency**: Up to 10 Hz
+
+**Message Structure**:
+```yaml
+linear:
+  x: float32  # Forward/backward velocity (m/s)
+  y: float32  # Lateral velocity (m/s)
+  z: float32  # Vertical velocity (m/s)
+angular:
+  x: float32  # Roll angular velocity (rad/s)
+  y: float32  # Pitch angular velocity (rad/s)
+  z: float32  # Yaw angular velocity (rad/s)
+```
+
+#### `/joint_commands` (std_msgs/Float64MultiArray)
+- **Purpose**: Send joint position/velocity/effort commands
+- **Message Type**: std_msgs/Float64MultiArray
+- **QoS**: Default reliability and durability
+- **Frequency**: Up to 50 Hz
+
+**Message Structure**:
+```yaml
+layout:
+  dim: array of MultiArrayDimension
+data: array of float64  # Joint command values
+```
+
+### Subscribers
+
+#### `/sensor_data` (std_msgs/String)
+- **Purpose**: Receive sensor data from robot
+- **Message Type**: std_msgs/String
+- **QoS**: Default reliability and durability
+
+#### `/joint_states` (sensor_msgs/JointState)
+- **Purpose**: Receive current joint states from robot
+- **Message Type**: sensor_msgs/JointState
+- **QoS**: Default reliability and durability
+
+**Message Structure**:
+```yaml
+header:
+  stamp:
+    sec: int32
+    nanosec: uint32
+  frame_id: string
+name: array of string  # Joint names
+position: array of float64  # Joint positions (rad)
+velocity: array of float64  # Joint velocities (rad/s)
+effort: array of float64  # Joint efforts (Nm)
+```
+
+### Services
+
+#### `/execute_action` (example_interfaces/srv/Trigger)
+- **Purpose**: Execute a predefined action on the robot
+- **Service Type**: example_interfaces/srv/Trigger
+
+**Request**: Empty
+**Response**:
+```yaml
+success: bool  # Whether the action was successful
+message: string  # Additional information
+```
+
+## Quality Requirements
+
+### Performance
+- Message publishing rate: Up to 50 Hz for joint commands, 10 Hz for other commands
+- Message delivery latency: < 100ms under normal conditions
+- Node startup time: < 5 seconds
+
+### Reliability
+- Node must handle connection failures gracefully
+- Invalid commands must be rejected with appropriate error messages
+- Node must continue operating if possible when sensors fail
+
+### Compatibility
+- Compatible with ROS 2 Humble Hawksbill
+- Follows ROS 2 Python client library (rclpy) best practices
+- Uses standard ROS 2 message types where possible
+
+## Error Handling
+
+### Invalid Commands
+- If joint commands are out of bounds, the bridge should log a warning and not send the command
+- If velocity commands exceed safe limits, they should be clamped to safe values
+
+### Connection Issues
+- If robot controller is not available, log warning but continue operation
+- If sensor data is unavailable, continue with default values where appropriate
