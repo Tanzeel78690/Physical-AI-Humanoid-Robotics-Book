@@ -1,55 +1,56 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A -> 1.0.0
+Added sections: All principles and sections specific to Physical AI & Humanoid Robotics Book
+Removed sections: Template placeholders
+Templates requiring updates: N/A (first version)
+Follow-up TODOs: None
+-->
+# Physical AI & Humanoid Robotics Book Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Technical Accuracy and Precision
+All content must maintain the highest technical accuracy regarding ROS 2, Gazebo, Unity, NVIDIA Isaac, VLA, and other robotics frameworks. All API references must match the latest official documentation. Information must be verified against authoritative sources before inclusion.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Educational Clarity for CS/AI Students
+All explanations must be clear, practical, and accessible to computer science and AI students. Complex concepts should be broken down into digestible parts with real-world examples and analogies. Theory must be balanced with hands-on practice.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Reproducibility and Practical Labs
+Every tutorial, code lab, and simulation must be fully reproducible. All code examples must be tested and validated to work in the specified environments (ROS 2, Gazebo, Isaac Sim). Students must be able to replicate results exactly as described.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### RAG-Optimized Content Structure
+All content must be structured optimally for Retrieval-Augmented Generation (RAG) systems. This includes clean chunking, precise headers, consistent terminology, and well-structured paragraphs that can be accurately retrieved and understood by the chatbot system.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Spec-Kit Plus Adherence
+All deliverables must strictly adhere to Spec-Kit Plus structure and formatting requirements. This includes proper use of templates, standardized file structures, and consistent documentation practices throughout the project lifecycle.
 
-### [PRINCIPLE_6_NAME]
+### Seamless Integration Architecture
+The book and chatbot must form a unified, seamless experience. The RAG chatbot must be tightly integrated within the Docusaurus book interface, providing contextual assistance without disrupting the learning flow.
 
+## Technical Standards
 
-[PRINCIPLE__DESCRIPTION]
+### Book Production Requirements
+The book must be built with Docusaurus and deploy cleanly to GitHub Pages. The build process must be error-free and reproducible. The final product should be 150-250 pages with consistent formatting and validated code blocks.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Chatbot Performance Standards
+The RAG chatbot must retrieve accurate answers >95% of the time from book content only, with no hallucinations. It must support hybrid semantic + keyword search and user-selected text retrieval. The backend must support both local and production deployment.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Code Quality and Validation
+All code examples must be validated and tested. Minimum 10 hands-on labs must be included, each with working code that runs successfully in the target robotics environments. All code must follow established best practices and be properly documented.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Content Creation Process
+Content must be developed following the structured approach: Intro → 4 Modules → Capstone → Glossary → References. Each module must include concepts, workflows, code examples, and simulations. Writing format must be Markdown with validated code blocks and consistent diagrams.
+
+### Chatbot Backend Requirements
+The RAG chatbot must use OpenAI Agents, FastAPI, Neon Postgres, and Qdrant as specified. Full backend setup documentation must be provided. The system must answer only from book content without hallucinations, supporting both local and production deployment.
+
+### Quality Assurance
+All tutorials must run successfully in ROS 2, Gazebo, and Isaac Sim. The entire system must be reproducible, stable, and aligned with specifications. Docusaurus build must be error-free before deployment.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices for the Physical AI & Humanoid Robotics Book project. All changes must align with these core principles. Amendments to this constitution require explicit documentation of the change, approval from project stakeholders, and a migration plan for affected deliverables. All pull requests and reviews must verify compliance with these principles. Complexity must be justified by clear educational or technical benefits. Use this constitution as the primary guidance document for all development decisions.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-16 | **Last Amended**: 2025-12-16
