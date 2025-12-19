@@ -19,10 +19,10 @@
 
 **Purpose**: Project initialization and basic structure for Module 1.
 
-- [ ] T001 Create Docusaurus content directory for Module 1 at `book/docs/module1-ros2-nervous-system/`
-- [ ] T002 Create code examples directory for Module 1 at `book/docs/module1-ros2-nervous-system/code/`
-- [ ] T003 [P] Set up base ROS 2 package structure for example code within `book/docs/module1-ros2-nervous-system/code/`
-- [ ] T004 [P] Document the development environment setup and prerequisites as detailed in `specs/001-ros2-nervous-system/quickstart.md`
+- [X] T001 Create Docusaurus content directory for Module 1 at `book/docs/module1-ros2-nervous-system/`
+- [X] T002 Create code examples directory for Module 1 at `book/docs/module1-ros2-nervous-system/code/`
+- [X] T003 [P] Set up base ROS 2 package structure for example code within `book/docs/module1-ros2-nervous-system/code/`
+- [X] T004 [P] Document the development environment setup and prerequisites as detailed in `specs/001-ros2-nervous-system/quickstart.md`
 
 ---
 
@@ -32,8 +32,8 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 Define Docusaurus sidebar configuration for `book/docs/module1-ros2-nervous-system/` chapters in `book/sidebars.js`
-- [ ] T006 Create empty Markdown chapter files for:
+- [X] T005 Define Docusaurus sidebar configuration for `book/docs/module1-ros2-nervous-system/` chapters in `book/sidebars.js`
+- [X] T006 Create empty Markdown chapter files for:
     - `book/docs/module1-ros2-nervous-system/intro_ros2.md`
     - `book/docs/module1-ros2-nervous-system/ros2_architecture.md`
     - `book/docs/module1-ros2-nervous-system/nodes_topics_services.md`
@@ -54,9 +54,9 @@
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Write content for "Introduction to ROS 2 as the Robotic Nervous System" in `book/docs/module1-ros2-nervous-system/intro_ros2.md`
-- [ ] T009 [US1] Write content for "ROS 2 Architecture Overview (DDS, Nodes, Executors)" in `book/docs/module1-ros2-nervous-system/ros2_architecture.md`
-- [ ] T010 [US1] Write conceptual content for "ROS 2 Nodes, Topics, and Services" in `book/docs/module1-ros2-nervous-system/nodes_topics_services.md`
+- [X] T008 [US1] Write content for "Introduction to ROS 2 as the Robotic Nervous System" in `book/docs/module1-ros2-nervous-system/intro_ros2.md`
+- [X] T009 [US1] Write content for "ROS 2 Architecture Overview (DDS, Nodes, Executors)" in `book/docs/module1-ros2-nervous-system/ros2_architecture.md`
+- [X] T010 [US1] Write conceptual content for "ROS 2 Nodes, Topics, and Services" in `book/docs/module1-ros2-nervous-system/nodes_topics_services.md`
 
 ---
 
@@ -68,10 +68,10 @@
 
 ### Implementation for User Story 2
 
-- [ ] T011 [US2] Complete hands-on content for "ROS 2 Nodes, Topics, and Services" chapter in `book/docs/module1-ros2-nervous-system/nodes_topics_services.md`
-- [ ] T012 [P] [US2] Implement Python publisher example code (minimal, `rclpy`) in `book/docs/module1-ros2-nervous-system/code/simple_publisher.py`
-- [ ] T013 [P] [US2] Implement Python subscriber example code (minimal, `rclpy`) in `book/docs/module1-ros2-nervous-system/code/simple_subscriber.py`
-- [ ] T014 [P] [US2] Implement Python service example code (minimal, `rclpy`) in `book/docs/module1-ros2-nervous-system/code/simple_service.py`
+- [X] T011 [US2] Complete hands-on content for "ROS 2 Nodes, Topics, and Services" chapter in `book/docs/module1-ros2-nervous-system/nodes_topics_services.md`
+- [X] T012 [P] [US2] Implement Python publisher example code (minimal, `rclpy`) in `book/docs/module1-ros2-nervous-system/code/simple_publisher.py`
+- [X] T013 [P] [US2] Implement Python subscriber example code (minimal, `rclpy`) in `book/docs/module1-ros2-nervous-system/code/simple_subscriber.py`
+- [X] T014 [P] [US2] Implement Python service example code (minimal, `rclpy`) in `book/docs/module1-ros2-nervous-system/code/simple_service.py`
 - [ ] T015 [US2] Verify all code examples from `book/docs/module1-ros2-nervous-system/code/` run on ROS 2 Humble (SC-003)
 
 ---
@@ -84,9 +84,9 @@
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] Write content for "Bridging Python Agents to ROS 2 (rclpy)" chapter in `book/docs/module1-ros2-nervous-system/python_rclpy_bridge.md`
-- [ ] T017 [P] [US3] Implement Python `rclpy` bridge example code (e.g., text command to ROS 2 message) in `book/docs/module1-ros2-nervous-system/code/ai_bridge_node.py`
-- [ ] T018 [P] [US3] Implement simple control loop example code (receiving ROS 2 message to simulate action) in `book/docs/module1-ros2-nervous-system/code/simple_controller.py`
+- [X] T016 [US3] Write content for "Bridging Python Agents to ROS 2 (rclpy)" chapter in `book/docs/module1-ros2-nervous-system/python_rclpy_bridge.md`
+- [X] T017 [P] [US3] Implement Python `rclpy` bridge example code (e.g., text command to ROS 2 message) in `book/docs/module1-ros2-nervous-system/code/ai_bridge_node.py`
+- [X] T018 [P] [US3] Implement simple control loop example code (receiving ROS 2 message to simulate action) in `book/docs/module1-ros2-nervous-system/code/simple_controller.py`
 - [ ] T019 [US3] Verify all code examples from `book/docs/module1-ros2-nervous-system/code/` run on ROS 2 Humble (SC-003)
 
 ---
@@ -99,9 +99,9 @@
 
 ### Implementation for User Story 4
 
-- [ ] T020 [US4] Write content for "Understanding URDF for Humanoid Robots" chapter in `book/docs/module1-ros2-nervous-system/urdf_humanoids.md`
-- [ ] T021 [P] [US4] Create simple humanoid URDF file (e.g., a 2-link arm) in `book/docs/module1-ros2-nervous-system/code/simple_humanoid.urdf`
-- [ ] T022 [US4] Include instructions/code for visualizing URDF in RViz in `book/docs/module1-ros2-nervous-system/urdf_humanoids.md`
+- [X] T020 [US4] Write content for "Understanding URDF for Humanoid Robots" chapter in `book/docs/module1-ros2-nervous-system/urdf_humanoids.md`
+- [X] T021 [P] [US4] Create simple humanoid URDF file (e.g., a 2-link arm) in `book/docs/module1-ros2-nervous-system/code/simple_humanoid.urdf`
+- [X] T022 [US4] Include instructions/code for visualizing URDF in RViz in `book/docs/module1-ros2-nervous-system/urdf_humanoids.md`
 - [ ] T023 [US4] Verify URDF loads correctly in RViz (SC-003)
 
 ---
@@ -114,9 +114,9 @@
 
 ### Implementation for User Story 5
 
-- [ ] T024 [US5] Write content for "Putting It All Together: A Mini-Control Pipeline" chapter in `book/docs/module1-ros2-nervous-system/mini_control_pipeline.md`
-- [ ] T025 [P] [US5] Integrate ROS 2 nodes, URDF, and Python controller into a single demo system in `book/docs/module1-ros2-nervous-system/code/mini_pipeline_nodes/`
-- [ ] T026 [US5] Create ROS 2 launch file for the mini-control pipeline demo in `book/docs/module1-ros2-nervous-system/code/mini_pipeline.launch.py`
+- [X] T024 [US5] Write content for "Putting It All Together: A Mini-Control Pipeline" chapter in `book/docs/module1-ros2-nervous-system/mini_control_pipeline.md`
+- [X] T025 [P] [US5] Integrate ROS 2 nodes, URDF, and Python controller into a single demo system in `book/docs/module1-ros2-nervous-system/code/mini_pipeline_nodes/`
+- [X] T026 [US5] Create ROS 2 launch file for the mini-control pipeline demo in `book/docs/module1-ros2-nervous-system/code/mini_pipeline.launch.py`
 - [ ] T027 [US5] Verify the complete mini-control pipeline demo runs successfully on ROS 2 Humble (SC-001, SC-003)
 
 ---
