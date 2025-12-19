@@ -1,56 +1,77 @@
-<!-- SYNC IMPACT REPORT
-Version change: N/A -> 1.0.0
-Added sections: All principles and sections specific to Physical AI & Humanoid Robotics Book
-Removed sections: Template placeholders
-Templates requiring updates: N/A (first version)
-Follow-up TODOs: None
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 → 1.0.0
+- Added principles:
+  - I. High Technical Accuracy
+  - II. Clear and Practical Explanations
+  - III. Reproducible Code
+  - IV. Strict Structural Adherence
+  - V. RAG-Optimized Content
+- Added sections:
+  - Key Standards & Requirements
+  - Constraints & Success Criteria
+- Templates requiring updates:
+  - ⚠ .specify/templates/plan-template.md
+  - ⚠ .specify/templates/spec-template.md
+  - ⚠ .specify/templates/tasks-template.md
 -->
-# Physical AI & Humanoid Robotics Book Constitution
+# Physical AI & Humanoid Robotics Book + Embedded RAG Chatbot Constitution
 
 ## Core Principles
 
-### Technical Accuracy and Precision
-All content must maintain the highest technical accuracy regarding ROS 2, Gazebo, Unity, NVIDIA Isaac, VLA, and other robotics frameworks. All API references must match the latest official documentation. Information must be verified against authoritative sources before inclusion.
+### I. High Technical Accuracy
+Ensure all technical content, especially regarding ROS 2, Gazebo, Unity, NVIDIA Isaac, and VLA, is precise and up-to-date with official documentation.
 
-### Educational Clarity for CS/AI Students
-All explanations must be clear, practical, and accessible to computer science and AI students. Complex concepts should be broken down into digestible parts with real-world examples and analogies. Theory must be balanced with hands-on practice.
+### II. Clear and Practical Explanations
+Prioritize clarity and practicality in all explanations, targeting an audience of computer science and AI students. Concepts should be broken down into digestible parts.
 
-### Reproducibility and Practical Labs
-Every tutorial, code lab, and simulation must be fully reproducible. All code examples must be tested and validated to work in the specified environments (ROS 2, Gazebo, Isaac Sim). Students must be able to replicate results exactly as described.
+### III. Reproducible Code
+All code labs, tutorials, and examples must be fully reproducible. This includes providing complete setup instructions, dependencies, and expected outputs.
 
-### RAG-Optimized Content Structure
-All content must be structured optimally for Retrieval-Augmented Generation (RAG) systems. This includes clean chunking, precise headers, consistent terminology, and well-structured paragraphs that can be accurately retrieved and understood by the chatbot system.
+### IV. Strict Structural Adherence
+Strictly adhere to the Spec-Kit Plus structure and formatting guidelines for all documentation and code. Consistency is key to maintainability and readability.
 
-### Spec-Kit Plus Adherence
-All deliverables must strictly adhere to Spec-Kit Plus structure and formatting requirements. This includes proper use of templates, standardized file structures, and consistent documentation practices throughout the project lifecycle.
+### V. RAG-Optimized Content
+Content must be optimized for Retrieval-Augmented Generation. This involves creating clean content chunks, using precise and hierarchical headers, and maintaining consistent terminology throughout the book.
 
-### Seamless Integration Architecture
-The book and chatbot must form a unified, seamless experience. The RAG chatbot must be tightly integrated within the Docusaurus book interface, providing contextual assistance without disrupting the learning flow.
+## Key Standards & Requirements
 
-## Technical Standards
+The following standards and requirements are mandatory for the project:
 
-### Book Production Requirements
-The book must be built with Docusaurus and deploy cleanly to GitHub Pages. The build process must be error-free and reproducible. The final product should be 150-250 pages with consistent formatting and validated code blocks.
+**Platform and Tooling:**
+- The book will be built using Docusaurus and deployed via GitHub Pages.
+- The technology stack includes: Claude Code, Spec-Kit Plus, Docusaurus, OpenAI Agents/ChatKit, FastAPI, Neon (Postgres), and Qdrant.
 
-### Chatbot Performance Standards
-The RAG chatbot must retrieve accurate answers >95% of the time from book content only, with no hallucinations. It must support hybrid semantic + keyword search and user-selected text retrieval. The backend must support both local and production deployment.
+**Content Structure:**
+- The book is organized into: Introduction → 4 Modules → Capstone Project → Glossary → References.
+- Each module must contain a mix of theoretical concepts, practical workflows, code examples, and simulation exercises.
+- All content will be written in Markdown with validated code blocks and consistent diagramming styles.
 
-### Code Quality and Validation
-All code examples must be validated and tested. Minimum 10 hands-on labs must be included, each with working code that runs successfully in the target robotics environments. All code must follow established best practices and be properly documented.
+**RAG Chatbot:**
+- The chatbot must only source answers from the book's content to prevent hallucinations.
+- It must support user-selected text retrieval and a hybrid search model (semantic + keyword).
+- The backend, built with FastAPI, Neon, and Qdrant, must be fully documented for both local and production setup.
 
-## Development Workflow
+## Constraints & Success Criteria
 
-### Content Creation Process
-Content must be developed following the structured approach: Intro → 4 Modules → Capstone → Glossary → References. Each module must include concepts, workflows, code examples, and simulations. Writing format must be Markdown with validated code blocks and consistent diagrams.
+**Constraints:**
+- The final book should be between 150 and 250 pages.
+- A minimum of 10 hands-on labs must be included.
+- All robotics API references must be validated against the latest official documentation.
+- The chatbot must be deployable both locally and in a production environment.
+- The Docusaurus build must be clean and error-free.
 
-### Chatbot Backend Requirements
-The RAG chatbot must use OpenAI Agents, FastAPI, Neon Postgres, and Qdrant as specified. Full backend setup documentation must be provided. The system must answer only from book content without hallucinations, supporting both local and production deployment.
-
-### Quality Assurance
-All tutorials must run successfully in ROS 2, Gazebo, and Isaac Sim. The entire system must be reproducible, stable, and aligned with specifications. Docusaurus build must be error-free before deployment.
+**Success Criteria:**
+- The book deploys successfully with all modules complete and code examples working.
+- All tutorials are verified to run successfully in ROS 2, Gazebo, and NVIDIA Isaac Sim.
+- The chatbot achieves an accuracy of >95% in retrieving relevant answers from the text.
+- The chatbot UI is seamlessly integrated within the Docusaurus site.
+- The entire system is reproducible, stable, and strictly aligned with all specifications.
 
 ## Governance
 
-This constitution supersedes all other development practices for the Physical AI & Humanoid Robotics Book project. All changes must align with these core principles. Amendments to this constitution require explicit documentation of the change, approval from project stakeholders, and a migration plan for affected deliverables. All pull requests and reviews must verify compliance with these principles. Complexity must be justified by clear educational or technical benefits. Use this constitution as the primary guidance document for all development decisions.
+- This Constitution is the authoritative source of truth for project principles and standards. It supersedes all other practices and guidelines.
+- Any amendments to this Constitution require documentation, a clear rationale, and an approved migration plan.
+- All contributions, code reviews, and pull requests must verify compliance with the principles outlined herein. Any deviation must be explicitly justified and approved.
 
-**Version**: 1.0.0 | **Ratified**: 2025-12-16 | **Last Amended**: 2025-12-16
+**Version**: 1.0.0 | **Ratified**: 2025-12-19 | **Last Amended**: 2025-12-19

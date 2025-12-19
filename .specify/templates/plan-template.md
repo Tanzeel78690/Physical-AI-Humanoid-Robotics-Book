@@ -31,7 +31,13 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **[ ] Principle I: High Technical Accuracy**: All technical claims, API usages (ROS 2, Isaac Sim, etc.), and code must be validated against current official documentation.
+- **[ ] Principle II: Clear and Practical Explanations**: Does the plan prioritize clear, simple explanations suitable for students over complex, esoteric designs?
+- **[ ] Principle III: Reproducible Code**: Does the plan account for providing all necessary setup, dependencies, and scripts for labs and tutorials to be fully reproducible?
+- **[ ] Principle IV: Strict Structural Adherence**: Does the proposed file and code structure adhere to Spec-Kit Plus guidelines?
+- **[ ] Principle V: RAG-Optimized Content**: Is the content structure (headers, chunking) designed for optimal performance in the RAG system?
+- **[ ] Standards: Platform & Tooling**: Does the plan utilize the approved stack (Docusaurus, FastAPI, Neon, Qdrant)?
+- **[ ] Constraints: Scope & Build**: Does the plan respect the page limits, lab count, and requirement for an error-free build?
 
 ## Project Structure
 
