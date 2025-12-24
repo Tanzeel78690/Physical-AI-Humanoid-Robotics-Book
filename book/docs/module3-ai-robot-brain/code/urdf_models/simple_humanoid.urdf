@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<robot name="simple_humanoid">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.2 0.2 0.5"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0 0 0.8 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.2 0.2 0.5"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="10.0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="0.0 -0.15 -0.3" rpy="1.57075 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="left_wheel_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.1" length="0.05"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.1" length="0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0.0 0.15 -0.3" rpy="-1.57075 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="right_wheel_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.1" length="0.05"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.1" length="0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+  </link>
+
+  <!-- Placeholder for head/camera -->
+  <link name="head_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.15"/>
+      </geometry>
+      <material name="red">
+        <color rgba="0.8 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.15"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+  </link>
+
+  <!-- Stereo Camera -->
+  <joint name="stereo_camera_joint" type="fixed">
+    <parent link="head_link"/>
+    <child link="stereo_camera_link"/>
+    <origin xyz="0.1 0 0.0" rpy="0 0 0"/>
+  </joint>
+  <link name="stereo_camera_link">
+    <visual>
+      <geometry>
+        <box size="0.02 0.1 0.02"/>
+      </geometry>
+      <material name="white">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.02 0.1 0.02"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+  </link>
+
+  <joint name="depth_camera_joint" type="fixed">
+    <parent link="head_link"/>
+    <child link="depth_camera_link"/>
+    <origin xyz="0.05 0 0.05" rpy="0 0 0"/>
+  </joint>
+  <link name="depth_camera_link">
+    <visual>
+      <geometry>
+        <box size="0.02 0.05 0.02"/>
+      </geometry>
+      <material name="green">
+        <color rgba="0 1 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.02 0.05 0.02"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+  </link>
+
+  <gazebo>
+    <plugin filename="libgazebo_ros_diff_drive.so" name="differential_drive_controller">
+      <ros>
+        <namespace>/</namespace>
+        <remapping>cmd_vel:=cmd_vel</remapping>
+        <remapping>odom:=odom</remapping>
+        <remapping>tf:=tf</remapping>
+      </ros>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.3</wheel_separation>
+      <wheel_radius>0.1</wheel_radius>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>true</publish_wheel_tf>
+      <update_rate>30</update_rate>
+    </plugin>
+
+    <!-- Gazebo Camera Plugin for Stereo -->
+    <plugin filename="libgazebo_ros_camera.so" name="stereo_camera_controller">
+      <ros>
+        <namespace>/</namespace>
+        <remap_name>stereo_camera</remap_name>
+      </ros>
+      <camera name="stereo_camera">
+        <horizontal_fov>1.089</horizontal_fov>
+        <image_size>640 480</image_size>
+        <image_format>R8G8B8</image_format>
+        <near>0.05</near>
+        <far>10</far>
+      </camera>
+      <frame_name>stereo_camera_link</frame_name>
+      <min_update_period>0.0</min_update_period>
+    </plugin>
+
+    <!-- Gazebo Camera Plugin for Depth -->
+    <plugin filename="libgazebo_ros_depth_camera.so" name="depth_camera_controller">
+      <ros>
+        <namespace>/</namespace>
+        <remap_name>depth_camera</remap_name>
+      </ros>
+      <camera name="depth_camera">
+        <horizontal_fov>1.089</horizontal_fov>
+        <image_size>640 480</image_size>
+        <image_format>R8G8B8</image_format>
+        <near>0.05</near>
+        <far>10</far>
+      </camera>
+      <frame_name>depth_camera_link</frame_name>
+      <min_update_period>0.0</min_update_period>
+    </plugin>
+  </gazebo>
+</robot>

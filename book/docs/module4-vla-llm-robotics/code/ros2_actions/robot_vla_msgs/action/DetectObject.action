@@ -1,0 +1,12 @@
+# DetectObject.action
+# Goal
+string object_type        # Type of object to detect (e.g., "red_cube", "bottle")
+---
+# Result
+bool success
+string message
+sensor_msgs/PointCloud2 object_cloud # Point cloud data of detected object
+geometry_msgs/PoseStamped object_pose # Pose of detected object
+---
+# Feedback
+string status_message     # Current status (e.g., "scanning", "processing_image")

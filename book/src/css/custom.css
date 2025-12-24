@@ -1,0 +1,47 @@
+/* =========================
+   GLOBAL FOOTER THEME
+========================= */
+
+.footer {
+  background: linear-gradient(
+    135deg,
+    #0b0f1a,
+    #0f172a 50%,
+    #020617
+  );
+  color: #cbd5f5;
+  border-top: 1px solid rgba(168, 85, 247, 0.25);
+}
+
+/* Footer links */
+.footer a {
+  color: #cbd5f5;
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: #a855f7;
+}
+
+/* Footer titles */
+.footer__title {
+  color: #f5f3ff;
+  font-weight: 600;
+}
+
+/* Footer items */
+.footer__item {
+  margin-bottom: 0.6rem;
+}
+
+/* Copyright bar */
+.footer__bottom {
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+
+.footer__copyright {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}

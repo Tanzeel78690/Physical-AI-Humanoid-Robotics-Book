@@ -1,0 +1,102 @@
+# nav2_params.yaml for humanoid_robot
+
+# This is a simplified configuration for a wheeled humanoid robot.
+# Real Nav2 tuning is complex and depends heavily on robot kinematics, sensors, and environment.
+
+ros__parameters:
+  use_sim_time: true
+
+  # Controller Server
+  controller_server:
+    ros__parameters:
+      use_sim_time: true
+      controller_frequency: 20.0
+      min_x_velocity_threshold: 0.001
+      min_y_velocity_threshold: 0.001
+      min_theta_velocity_threshold: 0.001
+      progress_checker:
+        rotation_tolerance: 0.5
+        xy_goal_tolerance: 0.2
+      goal_checker:
+        xy_goal_tolerance: 0.2
+        yaw_goal_tolerance: 0.2
+      # Plugins
+      controller_plugins: ["FollowPath"]
+      FollowPath:
+        plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+        parameter_ns: "FollowPath"
+        desired_linear_vel: 0.2
+        desired_angular_vel: 0.5
+        # ... many more parameters would go here ...
+
+  # Planner Server
+  planner_server:
+    ros__parameters:
+      use_sim_time: true
+      planner_plugins: ["GridBased"]
+      GridBased:
+        plugin: "nav2_navfn_planner::NavfnPlanner"
+        parameter_ns: "GridBased"
+        # ... parameters ...
+
+  # Behavior Tree Navigator
+  bt_navigator:
+    ros__parameters:
+      use_sim_time: true
+      default_nav_to_pose_bt_xml: "package://nav2_bt_navigator/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml"
+
+  # Map Server
+  map_server:
+    ros__parameters:
+      use_sim_time: true
+      yaml_filename: "" # Will be provided by VSLAM, not loaded from file
+
+  # AMCL (Adaptive Monte Carlo Localization) or other localization
+  amcl:
+    ros__parameters:
+      use_sim_time: true
+      min_particles: 500
+      max_particles: 2000
+      kld_err: 0.05
+      update_min_d: 0.2
+      update_min_a: 0.2
+      # ... many more parameters ...
+
+  # Costmap Filters
+  local_costmap:
+    ros__parameters:
+      global_frame: odom
+      robot_base_frame: base_link
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      resolution: 0.05
+      plugins: ["obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        detection_range: 3.0
+        marking_buffersize: 5.0
+        # ... many more ...
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        enabled: True
+        inflation_radius: 0.5
+        cost_scaling_factor: 3.0
+
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      robot_base_frame: base_link
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      resolution: 0.05
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_topic: "/vslam/map" # Subscribe to VSLAM map
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        # ...
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        # ...

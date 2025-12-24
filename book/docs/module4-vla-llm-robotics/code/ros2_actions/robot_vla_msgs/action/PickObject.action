@@ -1,0 +1,12 @@
+# PickObject.action
+# Goal
+string object_id          # Identifier for the object to pick (e.g., "red_cube")
+geometry_msgs/Point target_location # Optional: specific location if object_id is ambiguous
+---
+# Result
+bool success
+string message
+---
+# Feedback
+string status_message     # Current status (e.g., "approaching_object", "grasping", "lifting")
+float32 progress_percentage

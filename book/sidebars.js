@@ -11,7 +11,6 @@ module.exports = {
 
   // But you can create a sidebar manually
   mySidebar: [
-    'intro', // Assuming an 'intro.md' exists at the root of the docs folder
     {
       type: 'category',
       label: 'Module 1: ROS 2 Nervous System',
@@ -24,5 +23,6 @@ module.exports = {
         'module1-ros2-nervous-system/mini_control_pipeline',
       ],
     },
+    
   ],
 };

@@ -1,0 +1,8 @@
+{
+  "label": "AI-Robot Brain",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Learn about the AI-Robot Brain using NVIDIA Isaac Sim, Isaac ROS, and Nav2."
+  }
+}

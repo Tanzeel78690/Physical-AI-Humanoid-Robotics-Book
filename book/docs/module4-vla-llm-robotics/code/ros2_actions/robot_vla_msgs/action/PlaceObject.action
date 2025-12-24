@@ -1,0 +1,12 @@
+# PlaceObject.action
+# Goal
+string object_id          # Identifier for the object to place
+geometry_msgs/PoseStamped target_pose # Target pose for placing the object
+---
+# Result
+bool success
+string message
+---
+# Feedback
+string status_message     # Current status (e.g., "moving_to_target", "releasing")
+float32 progress_percentage

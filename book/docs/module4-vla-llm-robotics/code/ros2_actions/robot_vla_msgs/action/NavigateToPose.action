@@ -1,0 +1,11 @@
+# NavigateToPose.action
+# Goal
+geometry_msgs/PoseStamped pose
+---
+# Result
+bool success
+string message
+---
+# Feedback
+geometry_msgs/PoseStamped current_pose
+float32 distance_remaining
